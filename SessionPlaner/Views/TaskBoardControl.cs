@@ -6,7 +6,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace SessionPlaner.Views
@@ -20,29 +19,26 @@ namespace SessionPlaner.Views
 
         private void buttonAddTask_Click(object sender, EventArgs e)
         {
-            private void btnAddTask_Click(object sender, EventArgs e)
-            {
-                // Для теста — создаём задачу с фиксированными данными
-                var newTask = new TaskItem("Новая задача", "Описание новой задачи", TaskStatus.Planned);
+            // Для теста — создаём задачу с фиксированными данными
+            var newTask = new TaskItem("Новая задача", "Описание новой задачи", TaskStatus.Planned);
 
-                // Создаём карточку
-                var card = CreateTaskCard(newTask);
+            // Создаём карточку
+            var card = CreateTaskCard(newTask);
 
-                // Добавляем в первую панель
-                flowPlanned.Controls.Add(card);
-            }
+            // Добавляем в первую панель
+            flowPlanned.Controls.Add(card);
         }
         private Panel CreateTaskCard(TaskItem task)
         {
             var card = new Panel();
-            card.Size = new Size(250, 80);
+            card.Size = new Size(222, 90);
             card.BorderStyle = BorderStyle.FixedSingle;
             card.Margin = new Padding(5);
 
             // Текст заголовка
             var lblTitle = new Label();
             lblTitle.Text = task.Title;
-            lblTitle.Font = new Font("Arial", 9, FontStyle.Bold);
+            lblTitle.Font = new Font("Arial", 8, FontStyle.Bold);
             lblTitle.Location = new Point(5, 5);
             lblTitle.AutoSize = true;
 
@@ -58,8 +54,9 @@ namespace SessionPlaner.Views
             // Кнопка "Удалить"
             var btnDelete = new Button();
             btnDelete.Text = "Удалить";
-            btnDelete.Size = new Size(60, 25);
-            btnDelete.Location = new Point(5, 50);
+            btnDelete.Size = new Size(60, 20);
+            btnDelete.Location = new Point(2, 65);
+            btnDelete.Font = new Font("Arial", 7); 
             btnDelete.Click += (s, e) =>
             {
                 // Удаляем карточку из родительской панели
@@ -70,8 +67,9 @@ namespace SessionPlaner.Views
             // Кнопка "Редактировать"
             var btnEdit = new Button();
             btnEdit.Text = "Редактировать";
-            btnEdit.Size = new Size(80, 25);
-            btnEdit.Location = new Point(70, 50);
+            btnEdit.Size = new Size(90, 20);
+            btnEdit.Location = new Point(62, 65);
+            btnEdit.Font = new Font("Arial", 7);
             btnEdit.Click += (s, e) =>
             {
                 // Пока просто показываем сообщение
@@ -84,7 +82,9 @@ namespace SessionPlaner.Views
             if (task.Status == TaskStatus.Planned)
             {
                 btnAction.Text = "Начать";
-                btnAction.Location = new Point(155, 50);
+                btnAction.Size = new Size(68, 20);
+                btnAction.Location = new Point(150, 65);
+                btnAction.Font = new Font("Arial", 7);
                 btnAction.Click += (s, e) =>
                 {
                     // Меняем статус
@@ -108,7 +108,9 @@ namespace SessionPlaner.Views
             else if (task.Status == TaskStatus.InProgress)
             {
                 btnAction.Text = "Завершить";
-                btnAction.Location = new Point(155, 50);
+                btnAction.Size = new Size(68, 20);
+                btnAction.Location = new Point(150, 65);
+                btnAction.Font = new Font("Arial", 7);
                 btnAction.Click += (s, e) =>
                 {
                     task.Status = TaskStatus.Done;
@@ -119,7 +121,9 @@ namespace SessionPlaner.Views
             else if (task.Status == TaskStatus.Done)
             {
                 btnAction.Text = "Вернуть";
-                btnAction.Location = new Point(155, 50);
+                btnAction.Size = new Size(68, 20);
+                btnAction.Location = new Point(150, 65);
+                btnAction.Font = new Font("Arial", 7);
                 btnAction.Click += (s, e) =>
                 {
                     task.Status = TaskStatus.InProgress;
@@ -132,6 +136,16 @@ namespace SessionPlaner.Views
             card.Controls.AddRange(new Control[] { lblTitle, lblDesc, btnDelete, btnEdit, btnAction });
 
             return card;
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

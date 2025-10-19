@@ -29,7 +29,7 @@ namespace SessionPlaner
 
             var label = new Label
             {
-                Text = "Выберите раздел ..Профиль пользователя.., чтобы задать индивидуальные параметры работы",
+                Text = "Выберите раздел ..Профиль пользователя.. чтобы задать индивидуальные параметры работы",
                 Font = new Font("Arial", 12),
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter
@@ -84,7 +84,10 @@ namespace SessionPlaner
 
         private void buttonTaskboard_Click(object sender, EventArgs e)
         {
-
+            panelUser.Controls.Clear();
+            var taskBoard = new TaskBoardControl();
+            taskBoard.Dock = DockStyle.Fill;
+            panelUser.Controls.Add(taskBoard);
         }
 
         private void buttonAnalytics_Click(object sender, EventArgs e)

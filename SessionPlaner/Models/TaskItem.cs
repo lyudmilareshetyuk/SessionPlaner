@@ -22,12 +22,4 @@ namespace SessionPlanner.Models
             Status = status;
         }
     }
-
-    // Enum для статусов задачи
-    public enum TaskStatus
-    {
-        Planned,
-        InProgress,
-        Done
-    }
 }

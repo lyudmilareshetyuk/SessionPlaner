@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\TaskItem.cs" />
+    <Compile Include="Models\TaskStatus.cs" />
     <Compile Include="Presenters\MainPresenter.cs" />
     <Compile Include="Services\TimeManagementService.cs" />
     <Compile Include="Views\CalendarControl.cs">

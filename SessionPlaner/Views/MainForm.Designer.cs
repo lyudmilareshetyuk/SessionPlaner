@@ -133,14 +133,14 @@
             // 
             this.panelUser.Location = new System.Drawing.Point(155, 45);
             this.panelUser.Name = "panelUser";
-            this.panelUser.Size = new System.Drawing.Size(633, 329);
+            this.panelUser.Size = new System.Drawing.Size(750, 360);
             this.panelUser.TabIndex = 9;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(916, 419);
             this.Controls.Add(this.panelUser);
             this.Controls.Add(this.buttonAboutProgramm);
             this.Controls.Add(this.buttonTimeRecomendation);
