@@ -14,13 +14,13 @@ namespace SessionPlaner
     public partial class AnalyticsControl : UserControl
     {
         private List<TaskItem> _tasks;
-        private List<Exam> _exams;
+        private List<Discipline> _Discipline;
 
-        public AnalyticsControl(List<TaskItem> tasks, List<Exam> exams)
+        public AnalyticsControl(List<TaskItem> tasks, List<Discipline> Discipline)
         {
             InitializeComponent();
             _tasks = tasks ?? new List<TaskItem>();
-            _exams = exams ?? new List<Exam>();
+            _Discipline = Discipline ?? new List<Discipline>();
 
             UpdateAnalytics();
         }
@@ -37,11 +37,11 @@ namespace SessionPlaner
             labelTotal.Text = totalCompleted.ToString() + " задача(и)";
 
             // 3. До ближайшего экзамена
-            var upcomingExams = _exams.FindAll(e => e.Date >= today);
-            if (upcomingExams.Count > 0)
+            var upcomingDiscipline = _Discipline.FindAll(e => e.Date >= today);
+            if (upcomingDiscipline.Count > 0)
             {
-                var nearestExam = upcomingExams[0];
-                foreach (var exam in upcomingExams)
+                var nearestExam = upcomingDiscipline[0];
+                foreach (var exam in upcomingDiscipline)
                 {
                     if (exam.Date < nearestExam.Date)
                         nearestExam = exam;

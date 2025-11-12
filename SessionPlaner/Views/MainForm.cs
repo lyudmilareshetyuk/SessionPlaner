@@ -120,10 +120,10 @@ namespace SessionPlaner
         new TaskItem("Программирование", "Написать код", TS.Planned) { CreatedDate = DateTime.Today }
     };
 
-            var fakeExams = new List<Exam>
+            var fakeExams = new List<Discipline>
     {
-        new Exam { Subject = "Математика", Date = DateTime.Today.AddDays(7) },
-        new Exam { Subject = "Физика", Date = DateTime.Today.AddDays(14) }
+        new Discipline { Subject = "Математика", Date = DateTime.Today.AddDays(7) },
+        new Discipline { Subject = "Физика", Date = DateTime.Today.AddDays(14) }
     };
 
             // Создаём контроль
