@@ -1,21 +1,27 @@
-﻿using SessionPlaner.Views;
+﻿using SessionPlaner.Models;
+using SessionPlaner.Views;
+using SessionPlanner.Models;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using TS = SessionPlanner.Models.TaskStatus;
 using System.Windows.Forms;
+using SessionPlaner.Presenters;
+using System.Runtime.InteropServices;
+
 
 namespace SessionPlaner
 {
-    public partial class MainForm : Form
+    public partial class MainForm : Form, IMainView
     {
+        private readonly MainPresenter _presenter;
+        private readonly IMainModel _model;
+
         public MainForm()
         {
             InitializeComponent();
+            _model = null;
+            _presenter = new MainPresenter(this, _model);
         }
 
         private void MainForm_Load(object sender, EventArgs e)
@@ -59,14 +65,22 @@ namespace SessionPlaner
 
         }
 
+        public event EventHandler ShowTimeManagementRecommendationsRequested;
+
         private void buttonTimeRecomendation_Click(object sender, EventArgs e)
         {
-
+            ShowTimeManagementRecommendationsRequested?.Invoke(this, EventArgs.Empty);
         }
 
         private void buttonAboutProgramm_Click(object sender, EventArgs e)
         {
+            string message = "Планировщик задач.\n" +
+                    "Версия бета.\n" +
+                    "Программа предназначена для планирования времени в период сессии с использованием технологий тайм-менеджмента.";
 
+            string caption = "О программе";
+
+            MessageBox.Show(this, message, caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void buttonCalendar_Click(object sender, EventArgs e)
@@ -92,7 +106,32 @@ namespace SessionPlaner
 
         private void buttonAnalytics_Click(object sender, EventArgs e)
         {
+            // Очищаем панель
+            panelUser.Controls.Clear();
 
+            // Здесь нужно передать списки задач и экзаменов
+            // Предположим, что у вас есть глобальные списки (например, в Presenter или Profile)
+
+            // Пример заглушки:
+            var fakeTasks = new List<TaskItem>
+    {
+        new TaskItem("Математика", "Решить задачи", TS.Done) { CreatedDate = DateTime.Today },
+        new TaskItem("Физика", "Подготовить лабораторную", TS.Done) { CreatedDate = DateTime.Today },
+        new TaskItem("Программирование", "Написать код", TS.Planned) { CreatedDate = DateTime.Today }
+    };
+
+            var fakeExams = new List<Exam>
+    {
+        new Exam { Subject = "Математика", Date = DateTime.Today.AddDays(7) },
+        new Exam { Subject = "Физика", Date = DateTime.Today.AddDays(14) }
+    };
+
+            // Создаём контроль
+            var analyticsControl = new AnalyticsControl(fakeTasks, fakeExams);
+            analyticsControl.Dock = DockStyle.Fill;
+
+            // Добавляем на панель
+            panelUser.Controls.Add(analyticsControl);
         }
     }
 }

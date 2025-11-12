@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 
 namespace SessionPlaner.Models
 {
-    internal class Exam
+    public class Exam
     {
+        public string Subject { get; set; }
+        public DateTime Date { get; set; }
     }
 }

@@ -46,6 +46,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AnalyticsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AnalyticsControl.Designer.cs">
+      <DependentUpon>AnalyticsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IMainModel.cs" />
     <Compile Include="Models\TaskItem.cs" />
     <Compile Include="Models\TaskStatus.cs" />
     <Compile Include="Presenters\MainPresenter.cs" />
@@ -56,6 +63,7 @@
     <Compile Include="Views\CalendarControl.Designer.cs">
       <DependentUpon>CalendarControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Views\IMainView.cs" />
     <Compile Include="Views\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -73,6 +81,9 @@
     <Compile Include="Views\TaskBoardControl.Designer.cs">
       <DependentUpon>TaskBoardControl.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="AnalyticsControl.resx">
+      <DependentUpon>AnalyticsControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
