@@ -62,7 +62,8 @@ namespace SessionPlaner
 
         private void buttonUserProfile_Click(object sender, EventArgs e)
         {
-            
+            FormUserProfile FormUserProfileData = new FormUserProfile();
+            FormUserProfileData.Show();
         }
 
         public event EventHandler ShowTimeManagementRecommendationsRequested;
