@@ -83,7 +83,7 @@ namespace SessionPlaner
             MessageBox.Show(this, message, caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private void buttonSubjectList_Click(object sender, EventArgs e)
+        private void buttonTrainingSchedule_Click(object sender, EventArgs e)
         {
 
         }

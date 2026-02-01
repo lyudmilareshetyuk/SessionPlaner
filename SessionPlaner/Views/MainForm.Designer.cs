@@ -30,7 +30,7 @@
         {
             this.buttonExit = new System.Windows.Forms.Button();
             this.buttonTaskboard = new System.Windows.Forms.Button();
-            this.buttonSubjectList = new System.Windows.Forms.Button();
+            this.buttonTrainingSchedule = new System.Windows.Forms.Button();
             this.buttonAnalytics = new System.Windows.Forms.Button();
             this.buttonUserProfile = new System.Windows.Forms.Button();
             this.buttonTimeRecomendation = new System.Windows.Forms.Button();
@@ -62,17 +62,17 @@
             this.buttonTaskboard.UseVisualStyleBackColor = true;
             this.buttonTaskboard.Click += new System.EventHandler(this.buttonTaskboard_Click);
             // 
-            // buttonSubjectList
+            // buttonTrainingSchedule
             // 
-            this.buttonSubjectList.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonSubjectList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonSubjectList.Location = new System.Drawing.Point(0, 32);
-            this.buttonSubjectList.Name = "buttonSubjectList";
-            this.buttonSubjectList.Size = new System.Drawing.Size(164, 29);
-            this.buttonSubjectList.TabIndex = 4;
-            this.buttonSubjectList.Text = "Перечень дисциплин";
-            this.buttonSubjectList.UseVisualStyleBackColor = true;
-            this.buttonSubjectList.Click += new System.EventHandler(this.buttonSubjectList_Click);
+            this.buttonTrainingSchedule.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonTrainingSchedule.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonTrainingSchedule.Location = new System.Drawing.Point(0, 32);
+            this.buttonTrainingSchedule.Name = "buttonTrainingSchedule";
+            this.buttonTrainingSchedule.Size = new System.Drawing.Size(164, 29);
+            this.buttonTrainingSchedule.TabIndex = 4;
+            this.buttonTrainingSchedule.Text = "Учебный график";
+            this.buttonTrainingSchedule.UseVisualStyleBackColor = true;
+            this.buttonTrainingSchedule.Click += new System.EventHandler(this.buttonTrainingSchedule_Click);
             // 
             // buttonAnalytics
             // 
@@ -142,7 +142,7 @@
             this.Controls.Add(this.buttonTimeRecomendation);
             this.Controls.Add(this.buttonUserProfile);
             this.Controls.Add(this.buttonAnalytics);
-            this.Controls.Add(this.buttonSubjectList);
+            this.Controls.Add(this.buttonTrainingSchedule);
             this.Controls.Add(this.buttonTaskboard);
             this.Controls.Add(this.buttonExit);
             this.Name = "MainForm";
@@ -155,7 +155,7 @@
         #endregion
         private System.Windows.Forms.Button buttonExit;
         private System.Windows.Forms.Button buttonTaskboard;
-        private System.Windows.Forms.Button buttonSubjectList;
+        private System.Windows.Forms.Button buttonTrainingSchedule;
         private System.Windows.Forms.Button buttonAnalytics;
         private System.Windows.Forms.Button buttonUserProfile;
         private System.Windows.Forms.Button buttonTimeRecomendation;
