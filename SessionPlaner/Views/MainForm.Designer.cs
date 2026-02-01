@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.buttonExit = new System.Windows.Forms.Button();
-            this.buttonCalendar = new System.Windows.Forms.Button();
             this.buttonTaskboard = new System.Windows.Forms.Button();
             this.buttonSubjectList = new System.Windows.Forms.Button();
             this.buttonAnalytics = new System.Windows.Forms.Button();
@@ -37,12 +36,13 @@
             this.buttonTimeRecomendation = new System.Windows.Forms.Button();
             this.buttonAboutProgramm = new System.Windows.Forms.Button();
             this.panelUser = new System.Windows.Forms.Panel();
+            this.monthCalendar1 = new System.Windows.Forms.MonthCalendar();
             this.SuspendLayout();
             // 
             // buttonExit
             // 
             this.buttonExit.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonExit.Location = new System.Drawing.Point(487, 0);
+            this.buttonExit.Location = new System.Drawing.Point(508, 0);
             this.buttonExit.Name = "buttonExit";
             this.buttonExit.Size = new System.Drawing.Size(81, 26);
             this.buttonExit.TabIndex = 1;
@@ -50,24 +50,13 @@
             this.buttonExit.UseVisualStyleBackColor = true;
             this.buttonExit.Click += new System.EventHandler(this.buttonExit_Click);
             // 
-            // buttonCalendar
-            // 
-            this.buttonCalendar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonCalendar.Location = new System.Drawing.Point(0, 45);
-            this.buttonCalendar.Name = "buttonCalendar";
-            this.buttonCalendar.Size = new System.Drawing.Size(149, 23);
-            this.buttonCalendar.TabIndex = 2;
-            this.buttonCalendar.Text = "Календарь";
-            this.buttonCalendar.UseVisualStyleBackColor = true;
-            this.buttonCalendar.Click += new System.EventHandler(this.buttonCalendar_Click);
-            // 
             // buttonTaskboard
             // 
             this.buttonTaskboard.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonTaskboard.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonTaskboard.Location = new System.Drawing.Point(0, 101);
+            this.buttonTaskboard.Location = new System.Drawing.Point(0, 67);
             this.buttonTaskboard.Name = "buttonTaskboard";
-            this.buttonTaskboard.Size = new System.Drawing.Size(149, 26);
+            this.buttonTaskboard.Size = new System.Drawing.Size(164, 26);
             this.buttonTaskboard.TabIndex = 3;
             this.buttonTaskboard.Text = "Доска задач";
             this.buttonTaskboard.UseVisualStyleBackColor = true;
@@ -77,9 +66,9 @@
             // 
             this.buttonSubjectList.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonSubjectList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonSubjectList.Location = new System.Drawing.Point(0, 74);
+            this.buttonSubjectList.Location = new System.Drawing.Point(0, 32);
             this.buttonSubjectList.Name = "buttonSubjectList";
-            this.buttonSubjectList.Size = new System.Drawing.Size(149, 21);
+            this.buttonSubjectList.Size = new System.Drawing.Size(164, 29);
             this.buttonSubjectList.TabIndex = 4;
             this.buttonSubjectList.Text = "Перечень дисциплин";
             this.buttonSubjectList.UseVisualStyleBackColor = true;
@@ -88,9 +77,9 @@
             // buttonAnalytics
             // 
             this.buttonAnalytics.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonAnalytics.Location = new System.Drawing.Point(0, 133);
+            this.buttonAnalytics.Location = new System.Drawing.Point(0, 99);
             this.buttonAnalytics.Name = "buttonAnalytics";
-            this.buttonAnalytics.Size = new System.Drawing.Size(149, 23);
+            this.buttonAnalytics.Size = new System.Drawing.Size(164, 27);
             this.buttonAnalytics.TabIndex = 5;
             this.buttonAnalytics.Text = "Аналитика";
             this.buttonAnalytics.UseVisualStyleBackColor = true;
@@ -101,7 +90,7 @@
             this.buttonUserProfile.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonUserProfile.Location = new System.Drawing.Point(0, 0);
             this.buttonUserProfile.Name = "buttonUserProfile";
-            this.buttonUserProfile.Size = new System.Drawing.Size(149, 26);
+            this.buttonUserProfile.Size = new System.Drawing.Size(164, 26);
             this.buttonUserProfile.TabIndex = 6;
             this.buttonUserProfile.Text = "Профиль пользователя";
             this.buttonUserProfile.UseVisualStyleBackColor = true;
@@ -110,7 +99,7 @@
             // buttonTimeRecomendation
             // 
             this.buttonTimeRecomendation.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonTimeRecomendation.Location = new System.Drawing.Point(155, 0);
+            this.buttonTimeRecomendation.Location = new System.Drawing.Point(176, 0);
             this.buttonTimeRecomendation.Name = "buttonTimeRecomendation";
             this.buttonTimeRecomendation.Size = new System.Drawing.Size(228, 26);
             this.buttonTimeRecomendation.TabIndex = 7;
@@ -121,7 +110,7 @@
             // buttonAboutProgramm
             // 
             this.buttonAboutProgramm.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonAboutProgramm.Location = new System.Drawing.Point(389, 0);
+            this.buttonAboutProgramm.Location = new System.Drawing.Point(410, 0);
             this.buttonAboutProgramm.Name = "buttonAboutProgramm";
             this.buttonAboutProgramm.Size = new System.Drawing.Size(92, 26);
             this.buttonAboutProgramm.TabIndex = 8;
@@ -131,16 +120,23 @@
             // 
             // panelUser
             // 
-            this.panelUser.Location = new System.Drawing.Point(155, 45);
+            this.panelUser.Location = new System.Drawing.Point(176, 47);
             this.panelUser.Name = "panelUser";
-            this.panelUser.Size = new System.Drawing.Size(750, 360);
+            this.panelUser.Size = new System.Drawing.Size(749, 360);
             this.panelUser.TabIndex = 9;
+            // 
+            // monthCalendar1
+            // 
+            this.monthCalendar1.Location = new System.Drawing.Point(0, 138);
+            this.monthCalendar1.Name = "monthCalendar1";
+            this.monthCalendar1.TabIndex = 10;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(916, 419);
+            this.ClientSize = new System.Drawing.Size(937, 419);
+            this.Controls.Add(this.monthCalendar1);
             this.Controls.Add(this.panelUser);
             this.Controls.Add(this.buttonAboutProgramm);
             this.Controls.Add(this.buttonTimeRecomendation);
@@ -148,7 +144,6 @@
             this.Controls.Add(this.buttonAnalytics);
             this.Controls.Add(this.buttonSubjectList);
             this.Controls.Add(this.buttonTaskboard);
-            this.Controls.Add(this.buttonCalendar);
             this.Controls.Add(this.buttonExit);
             this.Name = "MainForm";
             this.Text = "Session Planer";
@@ -159,7 +154,6 @@
 
         #endregion
         private System.Windows.Forms.Button buttonExit;
-        private System.Windows.Forms.Button buttonCalendar;
         private System.Windows.Forms.Button buttonTaskboard;
         private System.Windows.Forms.Button buttonSubjectList;
         private System.Windows.Forms.Button buttonAnalytics;
@@ -167,6 +161,7 @@
         private System.Windows.Forms.Button buttonTimeRecomendation;
         private System.Windows.Forms.Button buttonAboutProgramm;
         private System.Windows.Forms.Panel panelUser;
+        private System.Windows.Forms.MonthCalendar monthCalendar1;
     }
 }
 

@@ -51,7 +51,7 @@ namespace SessionPlaner
             using (Pen pen = new Pen(Color.LightGray, 1))
             {
                 e.Graphics.DrawLine(pen, 2, 30, 1920, 30);
-                e.Graphics.DrawLine(pen, 152, 0, 152, 768);
+                e.Graphics.DrawLine(pen, 168, 0, 168, 768);
             }
         }
 
@@ -81,14 +81,6 @@ namespace SessionPlaner
             string caption = "О программе";
 
             MessageBox.Show(this, message, caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void buttonCalendar_Click(object sender, EventArgs e)
-        {
-            panelUser.Controls.Clear();
-            var calendarControl = new CalendarControl();
-            calendarControl.Dock = DockStyle.Fill;
-            panelUser.Controls.Add(calendarControl);
         }
 
         private void buttonSubjectList_Click(object sender, EventArgs e)

@@ -57,12 +57,6 @@
     <Compile Include="Models\TaskStatus.cs" />
     <Compile Include="Presenters\MainPresenter.cs" />
     <Compile Include="Services\TimeManagementService.cs" />
-    <Compile Include="Views\CalendarControl.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Views\CalendarControl.Designer.cs">
-      <DependentUpon>CalendarControl.cs</DependentUpon>
-    </Compile>
     <Compile Include="Views\IMainView.cs" />
     <Compile Include="Views\MainForm.cs">
       <SubType>Form</SubType>
@@ -91,9 +85,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Views\CalendarControl.resx">
-      <DependentUpon>CalendarControl.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Views\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
