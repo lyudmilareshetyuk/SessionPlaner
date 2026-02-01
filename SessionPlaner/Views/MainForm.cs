@@ -62,7 +62,7 @@ namespace SessionPlaner
 
         private void buttonUserProfile_Click(object sender, EventArgs e)
         {
-
+            
         }
 
         public event EventHandler ShowTimeManagementRecommendationsRequested;
@@ -98,25 +98,22 @@ namespace SessionPlaner
 
         private void buttonAnalytics_Click(object sender, EventArgs e)
         {
-            // Очищаем панель
             panelUser.Controls.Clear();
 
             // Здесь нужно передать списки задач и экзаменов
-            // Предположим, что у вас есть глобальные списки (например, в Presenter или Profile)
-
-            // Пример заглушки:
+            // Пример
             var fakeTasks = new List<TaskItem>
-    {
-        new TaskItem("Математика", "Решить задачи", TS.Done) { CreatedDate = DateTime.Today },
-        new TaskItem("Физика", "Подготовить лабораторную", TS.Done) { CreatedDate = DateTime.Today },
-        new TaskItem("Программирование", "Написать код", TS.Planned) { CreatedDate = DateTime.Today }
-    };
+            {
+                new TaskItem("Математика", "Решить задачи", TS.Done) { CreatedDate = DateTime.Today },
+                new TaskItem("Физика", "Подготовить лабораторную", TS.Done) { CreatedDate = DateTime.Today },
+                new TaskItem("Программирование", "Написать код", TS.Planned) { CreatedDate = DateTime.Today }
+            };
 
             var fakeExams = new List<Discipline>
-    {
-        new Discipline { Subject = "Математика", Date = DateTime.Today.AddDays(7) },
-        new Discipline { Subject = "Физика", Date = DateTime.Today.AddDays(14) }
-    };
+            {
+                new Discipline { Subject = "Математика", Date = DateTime.Today.AddDays(7) },
+                new Discipline { Subject = "Физика", Date = DateTime.Today.AddDays(14) }
+            };
 
             // Создаём контроль
             var analyticsControl = new AnalyticsControl(fakeTasks, fakeExams);
