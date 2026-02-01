@@ -79,6 +79,12 @@
     <Compile Include="Views\TaskBoardControl.Designer.cs">
       <DependentUpon>TaskBoardControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Views\TrainingScheduleForm.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\TrainingScheduleForm.Designer.cs">
+      <DependentUpon>TrainingScheduleForm.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="AnalyticsControl.resx">
       <DependentUpon>AnalyticsControl.cs</DependentUpon>
     </EmbeddedResource>
@@ -99,6 +105,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Views\TaskBoardControl.resx">
       <DependentUpon>TaskBoardControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\TrainingScheduleForm.resx">
+      <DependentUpon>TrainingScheduleForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
