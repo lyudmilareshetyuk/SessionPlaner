@@ -85,6 +85,7 @@ namespace SessionPlaner.Views
                 {
                     // Берём контролы по порядку (как они добавлены в строку)
                     TextBox txtDiscipline = (TextBox)rowPanel.Controls[3];  // Дисциплина
+                    if (string.IsNullOrWhiteSpace(txtDiscipline.Text)) continue;
                     DateTimePicker dtpDate = (DateTimePicker)rowPanel.Controls[2];  // Дата
                     ComboBox cboControl = (ComboBox)rowPanel.Controls[1];  // Форма контроля
 
