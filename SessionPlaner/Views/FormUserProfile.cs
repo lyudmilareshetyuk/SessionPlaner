@@ -1,4 +1,6 @@
-﻿using System;
+﻿using SessionPlaner.Models;
+using SessionPlaner.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -72,6 +74,40 @@ namespace SessionPlaner.Views
 
             // Добавляем строку в контейнер
             panel1.Controls.Add(newRow);
+        }
+
+        private void buttonSave_Click(object sender, EventArgs e)
+        {
+            List<Discipline> disciplines = new List<Discipline>();
+            foreach (Control ctrl in panel1.Controls)
+            {
+                if (ctrl is Panel rowPanel)
+                {
+                    // Берём контролы по порядку (как они добавлены в строку)
+                    TextBox txtDiscipline = (TextBox)rowPanel.Controls[3];  // Дисциплина
+                    DateTimePicker dtpDate = (DateTimePicker)rowPanel.Controls[2];  // Дата
+                    ComboBox cboControl = (ComboBox)rowPanel.Controls[1];  // Форма контроля
+
+                    // Создаём объект дисциплины и заполняем данные
+                    Discipline discipline = new Discipline
+                    {
+                        Subject = txtDiscipline.Text,  // Название дисциплины
+                        Date = dtpDate.Value,          // Дата экзамена/зачёта
+                                                       // Сохраняем вид контроля (Экзамен/Зачёт)
+                        ControlType = cboControl.SelectedItem.ToString()
+                    };
+
+                    // Добавляем в список
+                    disciplines.Add(discipline);
+                }
+            }
+
+            // Передаём данные в сервис (как указано в структуре проекта)
+            TimeManagementService service = new TimeManagementService();
+            service.ProcessDisciplines(disciplines);
+
+
+            this.Close();
         }
     }
 }
